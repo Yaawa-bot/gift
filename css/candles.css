@@ -1,0 +1,378 @@
+/* ── Bougies section ── */
+.bougies {
+  text-align: center;
+  z-index: 12;
+  position: relative;
+  width: min(100%, 42rem);
+  padding: 1.5rem 1rem 2rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.96);
+  transition: opacity 1.8s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 1.8s cubic-bezier(0.25, 1, 0.5, 1),
+              visibility 0s linear 1.8s;
+  pointer-events: none;
+}
+
+.bougies.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition: opacity 1.8s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 1.8s cubic-bezier(0.25, 1, 0.5, 1),
+              visibility 0s linear 0s;
+  pointer-events: auto;
+}
+
+.bougies .eyebrow {
+  color: #ffb347;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.68rem;
+  font-weight: 800;
+  margin: 0 0 0.6rem;
+}
+
+.bougies h2 {
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  margin: 0 0 0.5rem;
+  color: #fff6fa;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.bougies .sub {
+  color: rgba(255, 246, 250, 0.72);
+  margin: 0 0 2rem;
+  font-size: clamp(0.9rem, 3vw, 1.05rem);
+  line-height: 1.45;
+}
+
+/* ── Cake scene ── */
+.gateau-scene {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto 2rem;
+  padding-top: 0.5rem;
+}
+
+.gateau-cake {
+  position: relative;
+  width: min(88%, 420px);
+  margin: 0 auto;
+  height: 72px;
+  z-index: 1;
+}
+
+.cake-tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.25),
+              0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.cake-tier-base {
+  bottom: 0;
+  width: 100%;
+  height: 28px;
+  background: linear-gradient(180deg, #ff8fbd 0%, #e85a9a 55%, #c93d7e 100%);
+  border-radius: 0 0 18px 18px;
+}
+
+.cake-tier-mid {
+  bottom: 22px;
+  width: 82%;
+  height: 24px;
+  background: linear-gradient(180deg, #ffd6ea 0%, #ff9ec4 60%, #f06ea8 100%);
+  border-radius: 10px 10px 6px 6px;
+}
+
+.cake-tier-top {
+  bottom: 40px;
+  width: 64%;
+  height: 20px;
+  background: linear-gradient(180deg, #fff0f7 0%, #ffc4df 100%);
+  border-radius: 10px 10px 4px 4px;
+}
+
+.gateau-cake::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 108%;
+  height: 14px;
+  background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.gateau {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.55rem 0.65rem;
+  margin-top: -52px;
+  padding: 0 0.5rem 1rem;
+  min-height: 110px;
+}
+
+/* ── Single candle ── */
+.bougie {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 26px;
+  padding: 0;
+  user-select: none;
+  position: relative;
+  opacity: 0;
+  transform: translateY(18px) scale(0.7);
+}
+
+.bougies.is-visible .bougie {
+  animation: bougieEntrance 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes bougieEntrance {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bougie-num {
+  position: absolute;
+  top: -6px;
+  font-size: 0.45rem;
+  font-weight: 800;
+  color: rgba(255, 215, 0, 0.85);
+  letter-spacing: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.bougie:hover .bougie-num,
+.bougie:focus-visible .bougie-num {
+  opacity: 1;
+}
+
+.bougie .flamme {
+  position: relative;
+  width: 14px;
+  height: 22px;
+  margin-bottom: 1px;
+  transform-origin: center bottom;
+  animation: flammeDance 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 180, 50, 0.9))
+          drop-shadow(0 0 16px rgba(255, 100, 80, 0.45));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.flamme-outer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, #fff8dc 0%, #ffd700 25%, #ff6b35 65%, transparent 78%);
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+}
+
+.flamme-inner {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%;
+  height: 65%;
+  background: radial-gradient(ellipse at 50% 90%, #ffffff 0%, #ffe066 50%, transparent 85%);
+  border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+  opacity: 0.95;
+}
+
+.bougie .meche {
+  width: 2px;
+  height: 6px;
+  background: linear-gradient(180deg, #1a1208, #3d2e1a);
+  border-radius: 1px;
+  margin-bottom: -1px;
+  z-index: 2;
+}
+
+.bougie .corps {
+  position: relative;
+  width: 14px;
+  height: 48px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(
+    90deg,
+    #ff4d8d 0%,
+    #ff6b9d 18%,
+    #ff85ad 50%,
+    #ff6b9d 82%,
+    #e84380 100%
+  );
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.15),
+              inset 2px 0 4px rgba(255, 255, 255, 0.2),
+              0 2px 6px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.corps-shine {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 60%);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.bougie .corps::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 7px,
+    rgba(255, 215, 0, 0.35) 7px,
+    rgba(255, 215, 0, 0.35) 9px
+  );
+  pointer-events: none;
+}
+
+.bougie:nth-child(odd) .corps {
+  background: linear-gradient(
+    90deg,
+    #c77dff 0%,
+    #d896ff 18%,
+    #e8b4ff 50%,
+    #d896ff 82%,
+    #b05de0 100%
+  );
+}
+
+.bougie:hover:not(.eteinte) .flamme {
+  animation-duration: 0.9s;
+  filter: drop-shadow(0 0 12px rgba(255, 200, 60, 1))
+          drop-shadow(0 0 22px rgba(255, 120, 80, 0.6));
+}
+
+.bougie.eteinte .flamme {
+  opacity: 0;
+  transform: scale(0.2) translateY(4px);
+  animation: none;
+  filter: none;
+}
+
+.bougie.eteinte .corps {
+  opacity: 0.55;
+  filter: saturate(0.4);
+}
+
+.bougie .fumee {
+  position: absolute;
+  top: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(220, 220, 230, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bougie.eteinte .fumee {
+  animation: fumeeMonte 1.4s ease-out forwards;
+}
+
+@keyframes fumeeMonte {
+  0% {
+    opacity: 0.6;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(2.5);
+  }
+}
+
+@keyframes flammeDance {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+  }
+  25% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+  }
+  50% {
+    transform: scale(0.97, 1.04) rotate(-0.5deg);
+  }
+  75% {
+    transform: scale(1.03, 0.98) rotate(1deg);
+  }
+}
+
+.progression {
+  color: rgba(255, 246, 250, 0.65);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.progression strong {
+  color: #ffd700;
+  font-weight: 800;
+  font-size: 1.05em;
+}
+
+.wish-display {
+  margin-top: 1.4rem;
+  min-height: 3.2rem;
+  padding: 0 1rem;
+  color: #fff6fa;
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.35rem, 5vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-shadow: 0 0 12px rgba(255, 180, 200, 0.35);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.wish-display.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .gateau {
+    gap: 0.7rem 0.85rem;
+    margin-top: -58px;
+  }
+
+  .bougie {
+    width: 30px;
+  }
+
+  .bougie .corps {
+    width: 16px;
+    height: 54px;
+  }
+
+  .bougie .flamme {
+    width: 16px;
+    height: 26px;
+  }
+}

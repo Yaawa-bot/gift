@@ -1,0 +1,564 @@
+.wish-level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  background-color: #0b070d;
+}
+
+/* Warm candle-lit room ambience vignette */
+.wish-level::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center 50%, transparent 10%, rgba(5, 2, 7, 0.96) 88%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Flash overlay on successful blowout */
+.wish-overlay-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 222, 185, 0.28) 0%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.4s ease;
+}
+
+.wish-overlay-flash.is-active {
+  animation: successFlash 1.6s ease-out forwards;
+}
+
+@keyframes successFlash {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Sequential text container */
+.wish-prompt-container {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 32rem;
+  text-align: center;
+  z-index: 5;
+}
+
+.wish-prompt {
+  margin: 0;
+  color: #fff6fa;
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(0.95) translateY(10px);
+  transition: opacity 1.5s cubic-bezier(0.25, 1, 0.5, 1),
+              filter 1.5s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.wish-prompt.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1) translateY(0);
+}
+
+.wish-prompt.is-leaving {
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(1.05) translateY(-10px);
+}
+
+/* Cake section wrap */
+.cake-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 2s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 3;
+}
+
+.cake-section.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.cake-container {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  margin-bottom: 2rem;
+}
+
+.cake-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.65));
+}
+
+/* Interactive realistic flame */
+.flame-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 45px; /* tip of the wick coordinate */
+  transform: translateX(-50%);
+  width: 16px;
+  height: 28px;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: center bottom;
+  animation: flicker 1.4s infinite alternate ease-in-out;
+  transition: transform 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97), 
+              opacity 0.65s ease;
+  z-index: 10;
+}
+
+/* Expanded invisible touch target to make flame extremely easy to click/tap on mobile */
+.flame-wrapper::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  right: -16px;
+  bottom: -16px;
+  border-radius: 50%;
+}
+
+.flame-wrapper.is-blown {
+  transform: translateX(-50%) scale(0) translateY(-12px);
+  opacity: 0;
+}
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1) rotate(-1.5deg); }
+  25% { transform: translateX(-50%) scale(0.97) rotate(1deg) skewX(0.5deg); }
+  50% { transform: translateX(-50%) scale(1.03) rotate(-0.5deg) skewX(-0.5deg); }
+  75% { transform: translateX(-50%) scale(0.95) rotate(1.5deg) skewX(0.5deg); }
+  100% { transform: translateX(-50%) scale(1.01) rotate(0deg); }
+}
+
+.flame-outer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center 60%, #ffd066 15%, #ff5e3a 65%, transparent 100%);
+  border-radius: 50% 50% 25% 25% / 60% 60% 40% 40%;
+  filter: blur(0.8px);
+  box-shadow: 0 0 20px rgba(255, 94, 58, 0.6);
+}
+
+.flame-inner {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 70%;
+  background: radial-gradient(circle at center bottom, #ffffff 10%, #ffd066 75%);
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  opacity: 0.95;
+}
+
+.flame-core {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25%;
+  height: 35%;
+  background: #4a90e2;
+  border-radius: 50%;
+  opacity: 0.75;
+  filter: blur(0.5px);
+}
+
+/* Smoke trail blowout animation */
+.smoke-trail {
+  position: absolute;
+  left: 50%;
+  top: 45px;
+  width: 2px;
+  height: 0;
+  background: rgba(225, 225, 225, 0.5);
+  filter: blur(2.5px);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 9;
+}
+
+.smoke-trail.is-active {
+  animation: riseAndDrift 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes riseAndDrift {
+  0% {
+    width: 2px;
+    height: 2px;
+    opacity: 0;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  15% {
+    width: 6px;
+    height: 18px;
+    opacity: 0.7;
+  }
+  45% {
+    width: 14px;
+    height: 48px;
+    opacity: 0.45;
+    transform: translateX(-35%) translateY(-15px) scale(1.3);
+  }
+  100% {
+    width: 22px;
+    height: 80px;
+    opacity: 0;
+    transform: translateX(-10%) translateY(-48px) scale(1.75);
+  }
+}
+
+/* Sparkles from blown wish */
+.wish-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 12;
+  box-shadow: 0 0 6px currentColor;
+  animation: floatParticle 2.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes floatParticle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--vx), var(--vy)) scale(1.4);
+  }
+}
+
+/* Action card & layouts */
+.wish-action-card {
+  text-align: center;
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn {
+  font-size: 1rem;
+  padding: 0.8rem 2.2rem;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.action-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  position: absolute;
+}
+
+.shake-instruction {
+  margin: 0;
+  color: #fff6fa;
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.4rem, 6vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+}
+
+.shake-instruction.is-visible {
+  opacity: 0.9;
+  transform: translateY(0);
+}
+
+.shake-instruction.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+  position: absolute;
+}
+
+/* Bougies styling */
+.bougies {
+  text-align: center;
+  z-index: 7;
+  position: relative;
+  padding: 2rem 1rem;
+  margin-top: 2rem;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 2s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.bougies.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bougies .eyebrow {
+  color: #ff6b9d;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.bougies h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin-bottom: 0.8rem;
+  color: #fff6fa;
+  font-weight: 700;
+}
+
+.bougies .sub {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 3rem;
+  font-size: clamp(0.95rem, 3vw, 1.05rem);
+}
+
+.gateau {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.9rem;
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  padding: 2.5rem 1.5rem 2rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+  border-radius: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bougie {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20px;
+  user-select: none;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.bougie .flamme {
+  position: relative;
+  width: 14px;
+  height: 22px;
+  margin-bottom: 1px;
+  transform-origin: center bottom;
+  animation: flammeDance 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 180, 50, 0.9))
+          drop-shadow(0 0 16px rgba(255, 100, 80, 0.45));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 2;
+}
+
+.flamme-outer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, #fff8dc 0%, #ffd700 25%, #ff6b35 65%, transparent 78%);
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+}
+
+.flamme-inner {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%;
+  height: 65%;
+  background: radial-gradient(ellipse at 50% 90%, #ffffff 0%, #ffe066 50%, transparent 85%);
+  border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+  opacity: 0.95;
+}
+
+.bougie .meche {
+  width: 2px;
+  height: 5px;
+  background: #3a2f22;
+  margin-bottom: -2px;
+  position: relative;
+  z-index: 1;
+}
+
+.bougie .corps {
+  width: 12px;
+  height: 44px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(180deg, #ff6b9d, #ff6b9d 8px, #ffd700 8px, #ffd700 16px);
+  position: relative;
+  z-index: 1;
+}
+
+.bougie.eteinte .flamme {
+  opacity: 0;
+  transform: scale(0.3);
+  animation: none;
+}
+
+.bougie .fumee {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  top: 0;
+  z-index: 3;
+}
+
+.bougie.eteinte .fumee {
+  animation: fumee-monte 1.1s ease-out forwards;
+}
+
+@keyframes fumee-monte {
+  0% {
+    opacity: 0.5;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(2.2);
+  }
+}
+
+@keyframes flammeDance {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+  }
+  25% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+  }
+  50% {
+    transform: scale(0.97, 1.04) rotate(-0.5deg);
+  }
+  75% {
+    transform: scale(1.03, 0.98) rotate(1deg);
+  }
+}
+
+.progression {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.progression strong {
+  color: #ffd700;
+  font-weight: 700;
+}
+
+.wish-display {
+  margin-top: 1.5rem;
+  min-height: 3rem;
+  color: #fff6fa;
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.4rem, 5vw, 1.8rem);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  width: 100%;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wish-display.is-visible {
+  opacity: 1;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 480px) {
+  .gateau {
+    gap: 0.7rem;
+    padding: 2rem 1rem 1.5rem;
+  }
+  
+  .bougie {
+    width: 18px;
+  }
+  
+  .bougie .flamme {
+    width: 10px;
+    height: 16px;
+  }
+  
+  .bougie .corps {
+    width: 10px;
+    height: 40px;
+  }
+  
+  .bougies {
+    padding: 1.5rem 0.75rem;
+  }
+  
+  .wish-display {
+    font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+  }
+}
+
+@media (max-width: 375px) {
+  .gateau {
+    gap: 0.6rem;
+    padding: 1.5rem 0.75rem 1.25rem;
+  }
+  
+  .bougie {
+    width: 16px;
+  }
+  
+  .bougie .flamme {
+    width: 9px;
+    height: 14px;
+  }
+  
+  .bougie .corps {
+    width: 9px;
+    height: 36px;
+  }
+}
